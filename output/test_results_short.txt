@@ -1,9 +1,0 @@
-test_dijkstra_vs_floyd_warshall ... ok
-test_tour_is_valid_and_not_better_than_optimal ... ok
-test_equals_brute_force ... ok
-test_matches_builtin_and_stable ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.086s
-
-OK
