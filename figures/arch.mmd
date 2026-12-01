@@ -1,0 +1,16 @@
+flowchart TD
+  A[("Input JSON<br/>parcels, graph, config")] --> P2
+  subgraph P2["Phase 2 - Package prioritisation and box filling"]
+    direction LR
+    B["Merge sort<br/>deadline, profit"] --> C{"deadline<br/>within urgent hrs?"}
+    C -- yes --> D["Mandatory load<br/>while it fits"]
+    C -- no --> E["0/1 Knapsack DP<br/>remaining kg"]
+    D --> E
+  end
+  P2 --> F["Selected parcels and destinations"]
+  F --> P3
+  subgraph P3["Phase 3 - Route maker"]
+    direction LR
+    G["Dijkstra from depot<br/>and every stop"] --> H["Distance matrix<br/>k+1 points"] --> I["Nearest-neighbour<br/>TSP tour"] --> J["Full route and<br/>arrival times"]
+  end
+  P3 --> K["Phase 4 - runtime and correctness report"]
